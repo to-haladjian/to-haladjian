@@ -46,14 +46,9 @@ I build production-minded data and LLM pipelines. My day-to-day work includes:
  
 ## Beyond code
  
-🧗 Bouldering · 🏙️ Urbanism and Paris development projects · 🪴 Houseplants · 🛋️ Interior design
+🧗 Bouldering · 🏙️ Urbanism and Paris development projects · 🪴 Houseplants 
  
 ## Get in touch
  
-- 💼 [LinkedIn](https://www.linkedin.com/in/YOUR_PROFILE)
-- ✉️ your.email@example.com
- 
-<!-- Optional: GitHub stats card
-![Stats](https://github-readme-stats.vercel.app/api?username=YOUR_USERNAME&show_icons=true&hide_border=true)
--->
- 
+- 💼 [LinkedIn]([https://www.linkedin.com/in/YOUR_PROFILE](https://www.linkedin.com/in/tohaladjian/))
+- ✉️ thomas.haladjian@gmail.com
