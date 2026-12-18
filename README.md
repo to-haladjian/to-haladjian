@@ -50,5 +50,5 @@ I build production-minded data and LLM pipelines. My day-to-day work includes:
  
 ## Get in touch
  
-- 💼 [LinkedIn]([https://www.linkedin.com/in/YOUR_PROFILE](https://www.linkedin.com/in/tohaladjian/))
+- 💼 [LinkedIn]([https://www.linkedin.com/in/tohaladjian])
 - ✉️ thomas.haladjian@gmail.com
