@@ -23,7 +23,7 @@ Je construis des chaînes de traitement de données et de LLM pensées pour la p
 
 **Un assistant pour le métro parisien, qui propose des itinéraires évitant les perturbations en direct et la foule prévue, et explique ses conseils en français.**
 
-[Démo en ligne](https://metromalin.streamlit.app/) · [Dépôt](https://github.com/to-haladjian/metro_malin) · [Rapport de conduite de projet](https://github.com/to-haladjian/metro_malin/blob/main/docs/rapport/Rapport_conduite_projet_Metro_Malin.docx)
+[Démo en ligne](https://metromalin.streamlit.app/) · [Dépôt](https://github.com/to-haladjian/metro_malin) · [Rapport de conduite de projet](https://github.com/to-haladjian/metro_malin/blob/main/docs/rapport/rapport.md)
 
 - **Le problème.** Les calculateurs d'itinéraire optimisent le seul temps de trajet et affichent les messages d'info trafic en texte brut. Quand une ligne est coupée, le voyageur le découvre sur le quai.
 - **Ce que j'ai construit**, seul, de bout en bout, avec des données ouvertes et des services gratuits uniquement (0 €) :
@@ -86,6 +86,8 @@ Auto-évaluation, de 1 à 5.
 | Algorithmes de graphe et optimisation | ■■□□□ 2/5 | Métro Malin |
 
 **Prochains axes de progrès :** itinéraires dépendant du temps, supervision en production avec alertes, deep learning au-delà du transfer learning, prise de parole en public.
+
+📄 [Carte mentale de mon parcours (PDF)](https://github.com/to-haladjian/to-haladjian/blob/main/carte_mentale.pdf) : chaque projet avec ses compétences, ses outils, ses axes d'amélioration et ma vision du métier.
 
 ## Soft skills
 
