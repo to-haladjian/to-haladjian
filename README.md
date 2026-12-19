@@ -77,7 +77,7 @@ Auto-évaluation, de 1 à 5.
 | Préparation et analyse de données (pandas, SQL, statistiques) | ■■■■□ 4/5 | Travail, données éducatives, départ des salariés, Métro Malin |
 | Machine learning supervisé | ■■■■□ 4/5 | Énergie des bâtiments, départ des salariés, scoring crédit |
 | IA générative : RAG, agents, évaluation de LLM | ■■■■□ 4/5 | Travail, RAG d'événements culturels, SportSee, Métro Malin |
-| API et développement logiciel | ■■■■□ 4/5 | API de prédiction des départs, scoring crédit en production, Métro Malin |
+| API et développement logiciel | ■■■□□ 3/5 | API de prédiction des départs, scoring crédit en production, Métro Malin |
 | MLOps (MLflow, CI/CD, Docker, monitoring) | ■■■□□ 3/5 | Scoring crédit, recommandation de cultures, Métro Malin |
 | NLP (annotation, fine-tuning, extraction) | ■■■□□ 3/5 | Travail, Métro Malin |
 | Prévision et validation chronologique | ■■■□□ 3/5 | Recommandation de cultures, Métro Malin |
