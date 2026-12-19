@@ -1,102 +1,100 @@
-# Hi, I'm Thomas-Oshagan (he/him) 👋
+# Bonjour, je suis Thomas-Oshagan (il/lui) 👋
 
-**Data scientist** based in the Paris area, working on LLM-powered data products in the health insurance sector.
+**Data scientist** en région parisienne, je travaille sur des produits de données à base de LLM dans le secteur de l'assurance santé.
 
-**Goal:** a permanent data scientist role in my current company, taking LLM products from prototype to production.
+**Objectif :** un CDI de data scientist dans mon entreprise actuelle, pour faire passer des produits LLM du prototype à la production
 
-🗣️ French · English
+🗣️ Français · Anglais
 
-**On this page:** [What I do](#what-i-do) · [Featured project](#featured-project-métro-malin) · [Training projects](#training-projects) · [How I run a data project](#how-i-run-a-data-project) · [Skills](#skills-assessment) · [Soft skills](#soft-skills) · [Contact](#get-in-touch)
+**Sur cette page :** [Ce que je fais](#ce-que-je-fais) · [Projet phare](#projet-phare) · [Projets de formation](#projets-de-formation) · [Ma conduite de projet](#ma-conduite-de-projet) · [Compétences](#bilan-de-compétences) · [Soft skills](#soft-skills) · [Contact](#me-contacter)
 
-## What I do
+## Ce que je fais
 
-I build production-minded data and LLM pipelines. My day-to-day work includes:
+Je construis des chaînes de traitement de données et de LLM pensées pour la production. Au quotidien :
 
-- 🧠 **LLM-based classification**: a complaint classification pipeline with French-language prompts, prompt optimization (DSPy: MIPROv2, GEPA…) and cost/quality observability with Langfuse
-- 🗄️ **Data pipelines**: SQL and Python in Snowflake and Dataiku DSS (email and form processing, deduplication, data quality)
-- 📄 **Document AI**: OCR, document classification and data extraction on healthcare and dental documents (object detection, rules engines)
-- 📊 **Internal tools**: Dash web apps for qualification workflows and data exposure
+- 🧠 **Classification par LLM** : une chaîne de classification des réclamations avec des prompts en français, l'optimisation des prompts (DSPy : MIPROv2, GEPA…) et le suivi du coût et de la qualité avec Langfuse
+- 🗄️ **Pipelines de données** : SQL et Python dans Snowflake et Dataiku DSS (traitement des e-mails et des formulaires, dédoublonnage, qualité des données)
+- 📄 **IA documentaire** : OCR, classification de documents et extraction de données sur des documents de santé et dentaires (détection d'objets, moteurs de règles)
+- 📊 **Outils internes** : applications web Dash pour les processus de qualification et la mise à disposition des données
 
-## Featured project: Métro Malin
+## Projet phare
 
-**A Paris metro assistant that plans routes around live disruptions and expected crowding, and explains its advice in plain French.**
+### Métro Malin
 
-[Live demo](https://metromalin.streamlit.app/) · [Repository](https://github.com/to-haladjian/metro_malin) · [Project report (French)](https://github.com/to-haladjian/metro_malin/blob/main/docs/rapport/rapport.md)
+**Un assistant pour le métro parisien, qui propose des itinéraires évitant les perturbations en direct et la foule prévue, et explique ses conseils en français.**
 
-- **Problem.** Route planners optimise travel time only and show traffic messages as raw text. When a line is cut, travellers find out on the platform.
-- **What I built**, alone, end to end, with open data and free services only (€0):
-  - a collector that stores every traffic message every 15 minutes, because no history exists in open data;
-  - a crowding forecast per station (LightGBM quantile regression, chronological validation);
-  - a graph of the network that routes around disrupted sections, with a time vs crowding trade-off;
-  - message understanding: rules, a fine-tuned CamemBERT and an LLM compared on 60 hand-annotated messages, the LLM now feeding live routing;
-  - a tool-using agent (Pydantic AI, Gemini), a FastAPI API, a Streamlit app, a Docker image published by CI, 323 tests.
-- **Key findings.**
-  - On 75 real disruptions, 40% of usual routes were cut; the planner avoids all of them. Avoiding dead ends matters more than avoiding crowds (−3 to −6% exposure).
-  - The forecast beats naive baselines on validation and on special days, but loses the test fold on ordinary days because network growth slowed. That result is reported and explained, not hidden.
-  - The LLM reads messages best and is kept, with the rules as fallback:
+[Démo en ligne](https://metromalin.streamlit.app/) · [Dépôt](https://github.com/to-haladjian/metro_malin) · [Rapport de conduite de projet](https://github.com/to-haladjian/metro_malin/blob/main/docs/rapport/Rapport_conduite_projet_Metro_Malin.docx)
 
-![Chart comparing three message-extraction approaches on 60 hand-annotated messages. Impacts F1: LLM 0.97, CamemBERT 0.85, rules 0.78. Segments F1: 0.89, 0.85, 0.77. Cause accuracy: 0.97, 0.67, 0.82. Each score is shown with its 95% confidence interval.](https://raw.githubusercontent.com/to-haladjian/metro_malin/main/docs/rapport/figures/nlp_comparison.png)
+- **Le problème.** Les calculateurs d'itinéraire optimisent le seul temps de trajet et affichent les messages d'info trafic en texte brut. Quand une ligne est coupée, le voyageur le découvre sur le quai.
+- **Ce que j'ai construit**, seul, de bout en bout, avec des données ouvertes et des services gratuits uniquement (0 €) :
+  - un collecteur qui enregistre les messages d'info trafic toutes les 15 minutes, car aucun historique n'existe en open data ;
+  - une prévision d'affluence par station (régression quantile LightGBM, validation chronologique) ;
+  - un graphe du réseau qui contourne les tronçons perturbés, avec un arbitrage entre temps et affluence ;
+  - la compréhension des messages : règles, CamemBERT affiné et LLM comparés sur 60 messages annotés à la main, le LLM alimentant désormais les itinéraires en direct ;
+  - un agent LLM à outils (Pydantic AI, Gemini), une API FastAPI, une interface Streamlit, une image Docker publiée par la CI, 323 tests.
+- **Principaux enseignements.**
+  - Sur 75 perturbations réelles, 40 % des itinéraires habituels étaient coupés ; l'assistant les évite tous. Éviter les impasses compte plus qu'éviter la foule (−3 à −6 % d'exposition).
+  - La prévision bat les références naïves en validation et sur les jours particuliers, mais perd le pli de test sur les jours ordinaires, car la croissance du réseau a ralenti. Ce résultat est expliqué et documenté, pas caché.
+  - Le LLM lit le mieux les messages : il est retenu, avec les règles en secours.
+- **Méthode.** Delivery par incrément (branches, intégration continue, un jalon à chaque étape), besoins priorisés par MoSCoW et matrice impact-effort, indicateurs de succès et scénario de coûts pour le passage à l'échelle (environ 70 à 460 $ par mois en offres payantes). Le détail est dans le rapport.
 
-- **Method.** CRISP-DM in deliverable increments (branches, CI, a milestone each time), needs prioritised with MoSCoW and an impact/effort matrix, KPIs and a cost scenario for scaling up (≈ $70 to $460 a month on paid tiers). Details in the report.
+## Projets de formation
 
-## Training projects
+Parcours OpenClassrooms *Data Scientist – Machine Learning*. Chaque projet part d'un besoin métier et se conclut par une présentation à un interlocuteur.
 
-OpenClassrooms *Data Scientist – Machine Learning*. Each project starts from a business brief and ends with a presentation to a stakeholder.
-
-| Project | What I did | Tools | Result or recommendation |
-|---|---|---|---|
-| [**Education data**](https://github.com/to-haladjian/OC_projet_DS_2) | Assessed whether World Bank education data can guide an EdTech company's international expansion; built a weighted country score | pandas, missingno, Plotly | Recommended the United States, Finland and Norway; weights to validate with the business |
-| [**Building energy**](https://github.com/to-haladjian/OC_projet_DS_3) | Predicted the energy use of Seattle's non-residential buildings from their characteristics only | scikit-learn, XGBoost, GridSearchCV | MAE 2.8 M kBtu vs 7.1 M for a naive baseline; data leakage ruled out explicitly |
-| [**Employee attrition**](https://github.com/to-haladjian/OC_projet_DS_4) | Explained and predicted resignations from three HR sources, in four modelling phases | scikit-learn, SMOTE, Optuna, SHAP | Overtime, short tenure and frequent travel drive departures: concrete levers for HR |
-| [**Attrition API**](https://github.com/to-haladjian/OC_projet_DS_5) | Served the attrition model through a secured, tested REST API | FastAPI, ONNX, PostgreSQL, GitHub Actions | [Live API](https://torphinator-deploy-churn-prediction-model.hf.space/), 94% test coverage |
-| [**Credit scoring**](https://github.com/to-haladjian/OC_projet_DS_6) | Built a default-risk model with a business cost (a missed default costs 10× a wrongly refused loan) | MLflow, LightGBM, XGBoost, Optuna | Decision threshold set on business cost, not on AUC; champion model registered in MLflow |
-| [**Brain imaging**](https://github.com/to-haladjian/OC_projet_DS_7) | Classified brain MRI scans with only 7% labelled images: clustering, pseudo-labels, fine-tuning | PyTorch, ResNet, scikit-learn | A €5,000 labelling plan for 4 million images, based on active learning |
-| [**Credit scoring in production**](https://github.com/to-haladjian/OC_projet_DS_8) | Deployed and monitored the scoring model | Hugging Face Spaces, Evidently, ONNX, Streamlit | Profiling showed 98% of response time was preprocessing, not the model |
-| [**Cultural events RAG**](https://github.com/to-haladjian/OC_projet_DS_9) | Built an assistant that answers questions about upcoming cultural events | Mistral, FAISS, LangChain, FastAPI, Ragas | Faithfulness 0.79, context recall 0.90; the assistant refuses when it has no answer |
-| [**SportSee LLM evaluation**](https://github.com/to-haladjian/OC_projet_DS_10) | Audited a RAG assistant, added a SQL tool for numeric questions, evaluated it against thresholds | Pydantic AI, Ragas, Logfire | Context recall on numeric questions from 0.00 to 0.67; all 4 thresholds met |
-| **AI project framing** | Framed an AI proof of concept for an executive committee: needs, Azure architecture, costs, planning, GDPR | Azure pricing API, PowerPoint | Scope, budget and risks presented and defended (deck, no repository) |
-| [**Crop recommendation**](https://github.com/to-haladjian/OC_projet_DS_12) | Built an app that estimates crop yields and ranks the most productive crops for a farmer's conditions | MLflow, FastAPI, Streamlit, Docker | A linear model kept after measuring that more complex ones add nothing |
-
-## How I run a data project
-
-1. **Frame the need** with the stakeholders, and prioritise it (MoSCoW, impact/effort).
-2. **Write the evaluation protocol before modelling**: a naive baseline, a validation that matches production (chronological when time matters), confidence intervals on small test sets.
-3. **Deliver in increments**: a branch, tests and CI for each step, a milestone each time.
-4. **Measure, then iterate.** Examples from my projects:
-   - four modelling phases for employee attrition, each justified by the previous one's results;
-   - an evaluation that went from failing 2 of 4 thresholds to passing all 4 (SportSee);
-   - drift monitoring and profiling before optimising (credit scoring in production);
-   - three message-reading approaches compared, then the best one plugged into production (Métro Malin).
-5. **Report honestly**, including unfavourable results, with their explanation.
-
-## Skills assessment
-
-Self-assessed, 1 to 5.
-
-| Domain | Level | Where |
+| Projet | Ce que j'ai fait | Outils |
 |---|---|---|
-| Data preparation and analysis (pandas, SQL, statistics) | ■■■■□ 4/5 | Work, education data, attrition, Métro Malin |
-| Supervised machine learning | ■■■■□ 4/5 | Building energy, attrition, credit scoring |
-| Generative AI: RAG, agents, LLM evaluation | ■■■■□ 4/5 | Work, cultural events RAG, SportSee, Métro Malin |
-| APIs and software engineering | ■■■■□ 4/5 | Attrition API, credit scoring in production, Métro Malin |
-| MLOps (MLflow, CI/CD, Docker, monitoring) | ■■■□□ 3/5 | Credit scoring, crop recommendation, Métro Malin |
-| NLP (annotation, fine-tuning, extraction) | ■■■□□ 3/5 | Work, Métro Malin |
-| Forecasting and time-based validation | ■■■□□ 3/5 | Crop recommendation, Métro Malin |
-| Project framing, costs, GDPR | ■■■□□ 3/5 | AI project framing, Métro Malin |
-| Deep learning and computer vision | ■■□□□ 2/5 | Brain imaging |
-| Graph algorithms and optimisation | ■■□□□ 2/5 | Métro Malin |
+| [**Données éducatives**](https://github.com/to-haladjian/OC_projet_DS_2) | Évalué si les données éducatives de la Banque mondiale peuvent guider l'expansion internationale d'une EdTech ; construit un score pondéré par pays | pandas, missingno, Plotly |
+| [**Énergie des bâtiments**](https://github.com/to-haladjian/OC_projet_DS_3) | Prédit la consommation d'énergie des bâtiments non résidentiels de Seattle à partir de leurs seules caractéristiques | scikit-learn, XGBoost, GridSearchCV |
+| [**Départ des salariés**](https://github.com/to-haladjian/OC_projet_DS_4) | Expliqué et prédit les démissions à partir de trois sources RH, en quatre phases de modélisation | scikit-learn, SMOTE, Optuna, SHAP |
+| [**API de prédiction des départs**](https://github.com/to-haladjian/OC_projet_DS_5) | Exposé le modèle de départ des salariés par une API REST sécurisée et testée ([API en ligne](https://torphinator-deploy-churn-prediction-model.hf.space/)) | FastAPI, ONNX, PostgreSQL, GitHub Actions |
+| [**Scoring crédit**](https://github.com/to-haladjian/OC_projet_DS_6) | Construit un modèle de risque de défaut fondé sur un coût métier (un défaut non détecté coûte 10 fois un crédit refusé à tort) | MLflow, LightGBM, XGBoost, Optuna |
+| [**Imagerie cérébrale**](https://github.com/to-haladjian/OC_projet_DS_7) | Classé des IRM cérébrales avec seulement 7 % d'images annotées : clustering, pseudo-labels, fine-tuning | PyTorch, ResNet, scikit-learn |
+| [**Scoring crédit en production**](https://github.com/to-haladjian/OC_projet_DS_8) | Déployé et surveillé le modèle de scoring | Hugging Face Spaces, Evidently, ONNX, Streamlit |
+| [**RAG d'événements culturels**](https://github.com/to-haladjian/OC_projet_DS_9) | Construit un assistant qui répond aux questions sur les événements culturels à venir | Mistral, FAISS, LangChain, FastAPI, Ragas |
+| [**Évaluation de LLM (SportSee)**](https://github.com/to-haladjian/OC_projet_DS_10) | Audité un assistant RAG, ajouté un outil SQL pour les questions chiffrées, évalué l'ensemble selon des seuils documentés | Pydantic AI, Ragas, Logfire |
+| **Cadrage d'un projet IA** | Cadré une preuve de concept d'IA pour un comité de direction : besoins, architecture Azure, coûts, planning, RGPD (support de présentation, pas de dépôt) | API de tarification Azure, PowerPoint |
+| [**Recommandation de cultures**](https://github.com/to-haladjian/OC_projet_DS_12) | Construit une application qui estime le rendement des cultures et classe les plus productives selon les conditions d'un agriculteur | MLflow, FastAPI, Streamlit, Docker |
 
-**Working on next:** time-dependent routing, production monitoring with alerts, deep learning beyond transfer learning, public speaking.
+## Ma conduite de projet
+
+1. **Cadrer le besoin** avec les parties prenantes et le prioriser (MoSCoW, impact-effort).
+2. **Écrire le protocole d'évaluation avant de modéliser** : une référence naïve, une validation fidèle à la production (chronologique quand le temps compte), des intervalles de confiance sur les petits jeux de test.
+3. **Livrer par incréments** : une branche, des tests et l'intégration continue à chaque étape, un jalon à chaque fois.
+4. **Mesurer, puis itérer.** Exemples tirés de mes projets :
+   - quatre phases de modélisation pour le départ des salariés, chacune justifiée par les résultats de la précédente ;
+   - une évaluation passée de 2 seuils sur 4 non atteints à 4 sur 4 atteints (SportSee) ;
+   - suivi de la dérive des données et profilage avant d'optimiser (scoring crédit en production) ;
+   - trois approches de lecture des messages comparées, puis la meilleure mise en production (Métro Malin).
+5. **Rendre compte honnêtement**, y compris des résultats défavorables, avec leur explication.
+
+## Bilan de compétences
+
+Auto-évaluation, de 1 à 5.
+
+| Domaine | Niveau | Où |
+|---|---|---|
+| Préparation et analyse de données (pandas, SQL, statistiques) | ■■■■□ 4/5 | Travail, données éducatives, départ des salariés, Métro Malin |
+| Machine learning supervisé | ■■■■□ 4/5 | Énergie des bâtiments, départ des salariés, scoring crédit |
+| IA générative : RAG, agents, évaluation de LLM | ■■■■□ 4/5 | Travail, RAG d'événements culturels, SportSee, Métro Malin |
+| API et développement logiciel | ■■■■□ 4/5 | API de prédiction des départs, scoring crédit en production, Métro Malin |
+| MLOps (MLflow, CI/CD, Docker, monitoring) | ■■■□□ 3/5 | Scoring crédit, recommandation de cultures, Métro Malin |
+| NLP (annotation, fine-tuning, extraction) | ■■■□□ 3/5 | Travail, Métro Malin |
+| Prévision et validation chronologique | ■■■□□ 3/5 | Recommandation de cultures, Métro Malin |
+| Cadrage, coûts, RGPD | ■■■□□ 3/5 | Cadrage d'un projet IA, Métro Malin |
+| Deep learning et vision par ordinateur | ■■□□□ 2/5 | Imagerie cérébrale |
+| Algorithmes de graphe et optimisation | ■■□□□ 2/5 | Métro Malin |
+
+**Prochains axes de progrès :** itinéraires dépendant du temps, supervision en production avec alertes, deep learning au-delà du transfer learning, prise de parole en public.
 
 ## Soft skills
 
-- **Analysis and problem solving**: finding the real cause (a measurement bug, data leakage, preprocessing as the bottleneck)
-- **Scientific honesty**: reporting unfavourable results and the limits of small test sets
-- **Autonomy and project management**: an end-to-end personal project, delivered in increments
-- **Communication**: turning results into recommendations for HR, product or executive audiences
-- **Adapting to constraints**: everything built on free services, providers made swappable
+- **Esprit d'analyse et résolution de problèmes** : analyse des missions pour définir un plan d'action
+- **Honnêteté scientifique** : présenter les résultats défavorables et les limites des petits jeux de test
+- **Autonomie et gestion de projet** : savoir définir des objectifs avec els contraintes imposées de façon autonome
+- **Communication** : transformer des résultats en recommandations pour des équipes non-techniques
 
-## Tech stack
+## Stack technique
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-336791?logo=postgresql&logoColor=white)
@@ -107,19 +105,19 @@ Self-assessed, 1 to 5.
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white)
 
-| Area | Tools |
+| Domaine | Outils |
 |---|---|
-| **LLM & GenAI** | DSPy, LiteLLM, Langfuse, LangChain, Pydantic AI, FAISS, Mistral, Gemini, Ragas |
+| **LLM et IA générative** | DSPy, LiteLLM, Langfuse, LangChain, Pydantic AI, FAISS, Mistral, Gemini, Ragas |
 | **ML / DL** | scikit-learn, LightGBM, XGBoost, PyTorch, Hugging Face Transformers, MLflow, Optuna, SHAP |
-| **Data** | pandas, SQL, Snowflake, Dataiku DSS, Supabase, Label Studio |
-| **Apps & APIs** | FastAPI, Streamlit, Dash |
-| **Engineering** | Docker, GitHub Actions (CI/CD), pytest, REST APIs, Grafana, Jenkins |
+| **Données** | pandas, SQL, Snowflake, Dataiku DSS, Supabase, Label Studio |
+| **Applications et API** | FastAPI, Streamlit, Dash |
+| **Ingénierie** | Docker, GitHub Actions (CI/CD), pytest, API REST, Grafana, Jenkins |
 
-## Beyond code
+## En dehors du code
 
-🧗 Bouldering · 🏙️ Urbanism and Paris development projects · 🪴 Houseplants
+🧗 Escalade de bloc · 🏙️ Urbanisme et projets d'aménagement parisiens · 🪴 Plantes d'intérieur
 
-## Get in touch
+## Me contacter
 
 - 💼 [LinkedIn](https://www.linkedin.com/in/tohaladjian)
 - ✉️ thomas.haladjian@gmail.com
